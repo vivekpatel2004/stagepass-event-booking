@@ -1,3 +1,4 @@
+
 {
   "name": "@stagepass/api",
   "version": "2.0.0",
@@ -29,7 +30,8 @@
     "jsonwebtoken": "^9.0.2",
     "zod": "^3.24.1",
     "prisma": "^6.2.1",
-    "nodemailer": "^6.9.16"
+    "nodemailer": "^6.9.16",
+    "tsx": "^4.19.2"
   },
   "devDependencies": {
     "@types/bcryptjs": "^2.4.6",
@@ -40,7 +42,6 @@
     "@types/node": "^22.10.5",
     "@types/supertest": "^6.0.2",
     "supertest": "^7.0.0",
-    "tsx": "^4.19.2",
     "typescript": "^5.7.2",
     "vitest": "^2.1.8",
     "@types/nodemailer": "^6.4.17",
