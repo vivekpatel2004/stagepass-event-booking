@@ -1,0 +1,39 @@
+services:
+  database:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: stagepass
+      POSTGRES_USER: stagepass
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in the deployment environment}
+    volumes: [stagepass_prod_data:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U stagepass -d stagepass"]
+      interval: 5s
+      timeout: 5s
+      retries: 15
+  api:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    restart: unless-stopped
+    env_file: [backend/.env]
+    environment:
+      DATABASE_URL: postgresql://stagepass:${POSTGRES_PASSWORD}@database:5432/stagepass?schema=public
+      NODE_ENV: production
+      COOKIE_SECURE: "true"
+    depends_on:
+      database:
+        condition: service_healthy
+    ports: ["4000:4000"]
+  web:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+      args:
+        VITE_API_URL: ${VITE_API_URL:?Set VITE_API_URL to the public API base URL}
+    restart: unless-stopped
+    depends_on: [api]
+    ports: ["8080:80"]
+volumes:
+  stagepass_prod_data:

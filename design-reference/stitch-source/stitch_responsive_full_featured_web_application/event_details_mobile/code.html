@@ -1,0 +1,237 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Event Details (Mobile) — StagePass</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#E59F1A',
+        'success': '#146C43',
+        'warning': '#C28400',
+        'light-primary': '#005230',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#146C43',
+        'light-on-primary-container': '#98EAB7',
+        'light-secondary': '#805600',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FCB331',
+        'light-on-secondary-container': '#6C4800',
+        'light-tertiary': '#782E35',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#96454B',
+        'light-on-tertiary-container': '#FFCCCD',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F7FAF8',
+        'light-on-background': '#181C1B',
+        'light-surface': '#F7FAF8',
+        'light-surface-dim': '#D7DBD9',
+        'light-surface-bright': '#F7FAF8',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F1F4F2',
+        'light-surface-container': '#EBEFED',
+        'light-surface-container-high': '#E6E9E7',
+        'light-surface-container-highest': '#E0E3E1',
+        'light-on-surface': '#181C1B',
+        'light-surface-variant': '#DBE5DB',
+        'light-on-surface-variant': '#3F4941',
+        'light-outline': '#6F7A71',
+        'light-outline-variant': '#BFC9BF',
+        'light-inverse-surface': '#2D3130',
+        'light-inverse-on-surface': '#EEF1EF',
+        'light-inverse-primary': '#86D8A5',
+        'dark-primary': '#86D8A5',
+        'dark-on-primary': '#00391F',
+        'dark-primary-container': '#146C43',
+        'dark-on-primary-container': '#98EAB7',
+        'dark-secondary': '#FFBA46',
+        'dark-on-secondary': '#442C00',
+        'dark-secondary-container': '#D49000',
+        'dark-on-secondary-container': '#4A3000',
+        'dark-tertiary': '#FFB3B5',
+        'dark-on-tertiary': '#5B1820',
+        'dark-tertiary-container': '#96454B',
+        'dark-on-tertiary-container': '#FFCCCD',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#101413',
+        'dark-on-background': '#E0E3E1',
+        'dark-surface': '#101413',
+        'dark-surface-dim': '#101413',
+        'dark-surface-bright': '#363A39',
+        'dark-surface-container-lowest': '#0B0F0E',
+        'dark-surface-container-low': '#181C1B',
+        'dark-surface-container': '#1C201F',
+        'dark-surface-container-high': '#272B2A',
+        'dark-surface-container-highest': '#313635',
+        'dark-on-surface': '#E0E3E1',
+        'dark-surface-variant': '#3F4941',
+        'dark-on-surface-variant': '#BFC9BF',
+        'dark-outline': '#89938A',
+        'dark-outline-variant': '#3F4941',
+        'dark-inverse-surface': '#E0E3E1',
+        'dark-inverse-on-surface': '#2D3130',
+        'dark-inverse-primary': '#146C43',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Space Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '50px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0.25px', fontWeight: '700' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Mobile Contextual Header -->
+    <header class="sticky top-0 z-30 bg-light-surface-container-lowest border-b border-light-outline-variant px-4 h-14 flex items-center justify-between gap-3">
+      <a href="../upcoming-events-mobile/UpcomingEventsMobile.html" class="inline-flex items-center gap-1.5 text-light-on-surface font-label text-label-md">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+        <span>Events</span>
+      </a>
+      <span class="font-mono text-mono-sm text-light-primary">CON-2026-01</span>
+    </header>
+
+    <main class="flex-1 flex flex-col gap-5 pb-24">
+      <img src="https://lh3.googleusercontent.com/aida/ALJJyrB0zLzf1x74Y4nemeuduAyx3smHyfdc-fmQYRLtOUVG5tO3qyKUVfYjlfN4Dl_Q7R-Obnh_0QhHuSUZ1jTTRRFHehDgQSFQaNMBIZL5OzW9AuyTkarhnlK5bhOq7vBTpWyg_6Zh0-HeJsLPtFcbAfrA1pLxv86_t17BDAUoq3YavKJn88ybaka0W-BBkyaKfuq1AY-vcdmlGOHiPAAGybmfe7ZJXespJWZQhHKwroisquKYV8mGq5wc" alt="Midnight Jazz at The Fillmore" class="w-full h-52 object-cover">
+
+      <div class="px-4 flex flex-col gap-4">
+        <div class="flex items-center justify-between">
+          <span class="px-3 py-1 rounded-full bg-light-surface-variant text-light-primary font-label text-label-md uppercase">Concert</span>
+          <span class="px-3 py-1 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-md tabular-nums">42 seats left</span>
+        </div>
+
+        <h1 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-light-on-surface text-balance">Midnight Jazz at The Fillmore</h1>
+
+        <div class="p-4 rounded-lg bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-2.5">
+          <div class="flex items-center gap-2.5 font-body text-body-md text-light-on-surface">
+            <span class="material-symbols-outlined text-light-primary text-title-md" aria-hidden="true">calendar_today</span>
+            <span class="tabular-nums">Dec 24, 2026 · 8:00 PM</span>
+          </div>
+          <div class="flex items-center gap-2.5 font-body text-body-md text-light-on-surface">
+            <span class="material-symbols-outlined text-light-primary text-title-md" aria-hidden="true">location_on</span>
+            <span>The Fillmore, San Francisco</span>
+          </div>
+        </div>
+
+        <p class="font-body text-body-md text-light-on-surface-variant text-pretty">
+          An intimate late-evening showcase featuring Bay Area brass and acoustic quartet ensembles under The Fillmore&#39;s historic chandeliered ballroom.
+        </p>
+
+        <!-- Mobile Quantity Selector Card -->
+        <section class="p-4 rounded-lg bg-light-surface-container-lowest border border-light-outline-variant flex flex-col gap-4">
+          <div class="flex items-center justify-between">
+            <div>
+              <span class="font-label text-label-md text-light-on-surface-variant">Per ticket</span>
+              <div class="font-mono text-title-lg text-light-on-surface tabular-nums">$65.00</div>
+            </div>
+            <div class="flex items-center gap-3">
+              <button id="md-minus" type="button" aria-label="Decrease tickets" class="w-10 h-10 rounded-full bg-light-surface-container-high inline-flex items-center justify-center cursor-pointer"><span class="material-symbols-outlined text-title-md" aria-hidden="true">remove</span></button>
+              <span id="md-qty" class="font-mono text-title-lg tabular-nums">2</span>
+              <button id="md-plus" type="button" aria-label="Increase tickets" class="w-10 h-10 rounded-full bg-light-surface-container-high inline-flex items-center justify-center cursor-pointer"><span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span></button>
+            </div>
+          </div>
+
+          <div id="md-success" hidden role="status" class="p-3 rounded bg-light-primary-container text-light-on-primary-container font-body text-body-sm">
+            Booking confirmed! Ref <span class="font-mono">BK-9104</span> · View in My Bookings.
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- Sticky Bottom Booking Bar -->
+    <footer class="sticky bottom-0 z-30 bg-light-surface-container-lowest border-t border-light-outline-variant px-4 py-3 flex items-center justify-between gap-4">
+      <div class="flex flex-col">
+        <span class="font-label text-label-sm text-light-on-surface-variant">Total</span>
+        <span id="md-total" class="font-mono text-title-lg text-light-primary tabular-nums">$130.00</span>
+      </div>
+      <button id="md-book" type="button" class="flex-1 py-3 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg cursor-pointer">Book Now</button>
+    </footer>
+
+  </div>
+
+  <script>
+    let qty = 2;
+    const price = 65;
+    document.getElementById('md-minus').addEventListener('click', () => {
+      if (qty > 1) { qty--; document.getElementById('md-qty').textContent = qty; document.getElementById('md-total').textContent = `$${(qty * price).toFixed(2)}`; }
+    });
+    document.getElementById('md-plus').addEventListener('click', () => {
+      if (qty < 42) { qty++; document.getElementById('md-qty').textContent = qty; document.getElementById('md-total').textContent = `$${(qty * price).toFixed(2)}`; }
+    });
+    document.getElementById('md-book').addEventListener('click', () => {
+      document.getElementById('md-success').hidden = false;
+    });
+  </script>
+
+
+</body></html>

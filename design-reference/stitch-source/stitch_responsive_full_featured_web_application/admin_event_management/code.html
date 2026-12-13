@@ -1,0 +1,429 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Event Management — StagePass</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#E59F1A',
+        'success': '#146C43',
+        'warning': '#C28400',
+        'light-primary': '#005230',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#146C43',
+        'light-on-primary-container': '#98EAB7',
+        'light-secondary': '#805600',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FCB331',
+        'light-on-secondary-container': '#6C4800',
+        'light-tertiary': '#782E35',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#96454B',
+        'light-on-tertiary-container': '#FFCCCD',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F7FAF8',
+        'light-on-background': '#181C1B',
+        'light-surface': '#F7FAF8',
+        'light-surface-dim': '#D7DBD9',
+        'light-surface-bright': '#F7FAF8',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F1F4F2',
+        'light-surface-container': '#EBEFED',
+        'light-surface-container-high': '#E6E9E7',
+        'light-surface-container-highest': '#E0E3E1',
+        'light-on-surface': '#181C1B',
+        'light-surface-variant': '#DBE5DB',
+        'light-on-surface-variant': '#3F4941',
+        'light-outline': '#6F7A71',
+        'light-outline-variant': '#BFC9BF',
+        'light-inverse-surface': '#2D3130',
+        'light-inverse-on-surface': '#EEF1EF',
+        'light-inverse-primary': '#86D8A5',
+        'dark-primary': '#86D8A5',
+        'dark-on-primary': '#00391F',
+        'dark-primary-container': '#146C43',
+        'dark-on-primary-container': '#98EAB7',
+        'dark-secondary': '#FFBA46',
+        'dark-on-secondary': '#442C00',
+        'dark-secondary-container': '#D49000',
+        'dark-on-secondary-container': '#4A3000',
+        'dark-tertiary': '#FFB3B5',
+        'dark-on-tertiary': '#5B1820',
+        'dark-tertiary-container': '#96454B',
+        'dark-on-tertiary-container': '#FFCCCD',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#101413',
+        'dark-on-background': '#E0E3E1',
+        'dark-surface': '#101413',
+        'dark-surface-dim': '#101413',
+        'dark-surface-bright': '#363A39',
+        'dark-surface-container-lowest': '#0B0F0E',
+        'dark-surface-container-low': '#181C1B',
+        'dark-surface-container': '#1C201F',
+        'dark-surface-container-high': '#272B2A',
+        'dark-surface-container-highest': '#313635',
+        'dark-on-surface': '#E0E3E1',
+        'dark-surface-variant': '#3F4941',
+        'dark-on-surface-variant': '#BFC9BF',
+        'dark-outline': '#89938A',
+        'dark-outline-variant': '#3F4941',
+        'dark-inverse-surface': '#E0E3E1',
+        'dark-inverse-on-surface': '#2D3130',
+        'dark-inverse-primary': '#146C43',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Space Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '50px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0.25px', fontWeight: '700' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Shared App Header -->
+    <header class="sticky top-0 z-30 bg-light-surface-container-lowest border-b border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-8">
+          <a href="../upcoming-events/UpcomingEvents.html" class="flex items-center gap-2.5 text-light-on-surface">
+            <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-primary text-light-on-primary">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">confirmation_number</span>
+            </span>
+            <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">StagePass</span>
+          </a>
+
+          <nav aria-label="Primary" class="hidden md:flex items-center gap-1">
+            <a href="../upcoming-events/UpcomingEvents.html" class="px-4 py-2 rounded-full text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">Upcoming Events</a>
+            <a href="../my-bookings/MyBookings.html" class="px-4 py-2 rounded-full text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">My Bookings</a>
+            <a href="../admin-dashboard/AdminDashboard.html" class="px-4 py-2 rounded-full text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">Dashboard</a>
+            <a href="../admin-events/AdminEvents.html" aria-current="page" class="px-4 py-2 rounded-full bg-light-surface-variant text-light-primary font-label text-label-lg">Manage Events</a>
+          </nav>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <div class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-full bg-light-surface-container-low">
+            <span class="inline-block w-2 h-2 rounded-full bg-light-primary" aria-hidden="true"></span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Maya Lin · Admin</span>
+          </div>
+          <a href="../auth/Auth.html" class="px-4 py-2 rounded-full bg-light-surface-container-high text-light-on-surface hover:bg-light-surface-container-highest font-label text-label-md transition-colors duration-state-change">Sign Out</a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col gap-8">
+
+      <section class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div class="flex flex-col gap-2">
+          <h1 data-design-text-token="display-lg" class="font-headline text-display-lg-mobile md:text-display-lg text-light-on-surface">Admin event management</h1>
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant">Create events with unique codes, update venue or pricing details, add seat inventory, or remove events.</p>
+        </div>
+        <button id="create-event-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change cursor-pointer">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Create Event</span>
+        </button>
+      </section>
+
+      <!-- Admin Inventory Table -->
+      <section aria-label="Events inventory" class="bg-light-surface-container-lowest rounded-lg border border-light-outline-variant overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+              <tr>
+                <th class="px-6 py-3.5 font-label text-label-md text-light-on-surface-variant">Event Code</th>
+                <th class="px-6 py-3.5 font-label text-label-md text-light-on-surface-variant">Event &amp; Venue</th>
+                <th class="px-6 py-3.5 font-label text-label-md text-light-on-surface-variant">Category</th>
+                <th class="px-6 py-3.5 font-label text-label-md text-light-on-surface-variant">Date &amp; Time</th>
+                <th class="px-6 py-3.5 font-label text-label-md text-light-on-surface-variant">Price</th>
+                <th class="px-6 py-3.5 font-label text-label-md text-light-on-surface-variant">Seats</th>
+                <th class="px-6 py-3.5 font-label text-label-md text-light-on-surface-variant text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="admin-events-body" class="divide-y divide-light-surface-container-high">
+              <!-- Rendered by JS -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Shared Footer -->
+    <footer class="border-t border-light-outline-variant bg-light-surface-container-low mt-12">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">StagePass Event Ticketing · Real-time seat inventory</p>
+        <div class="flex items-center gap-6">
+          <a href="../upcoming-events/UpcomingEvents.html" class="font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface">Events</a>
+          <a href="../my-bookings/MyBookings.html" class="font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface">My Bookings</a>
+          <a href="../admin-events/AdminEvents.html" class="font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface">Admin Portal</a>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Create / Edit Event Modal -->
+  <dialog id="event-form-modal" class="w-full max-w-lg rounded-lg bg-light-surface-container-lowest text-light-on-surface p-6 border border-light-outline-variant shadow-xl backdrop:bg-light-inverse-surface/50">
+    <header class="flex items-center justify-between pb-4 border-b border-light-surface-container-high">
+      <h2 id="form-modal-title" class="font-headline text-headline-sm text-light-on-surface">Create Event</h2>
+      <button id="close-form-modal" type="button" aria-label="Close" class="w-9 h-9 rounded-full bg-light-surface-container-low inline-flex items-center justify-center cursor-pointer">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+      </button>
+    </header>
+    <form id="event-form" class="py-5 grid grid-cols-1 sm:grid-cols-2 gap-4">
+      <label class="flex flex-col gap-1">
+        <span class="font-label text-label-md text-light-on-surface">Unique Event Code</span>
+        <input id="f-code" type="text" required placeholder="CON-2026-12" class="rounded px-3 py-2 bg-light-surface-container-lowest border border-light-outline font-mono text-body-md">
+      </label>
+      <label class="flex flex-col gap-1">
+        <span class="font-label text-label-md text-light-on-surface">Category</span>
+        <select id="f-category" class="rounded px-3 py-2 bg-light-surface-container-lowest border border-light-outline text-body-md">
+          <option value="Concert">Concert</option>
+          <option value="Conference">Conference</option>
+          <option value="Sports">Sports</option>
+          <option value="Theatre">Theatre</option>
+        </select>
+      </label>
+      <label class="sm:col-span-2 flex flex-col gap-1">
+        <span class="font-label text-label-md text-light-on-surface">Event Name</span>
+        <input id="f-name" type="text" required placeholder="Summer Indie Fest" class="rounded px-3 py-2 bg-light-surface-container-lowest border border-light-outline text-body-md">
+      </label>
+      <label class="sm:col-span-2 flex flex-col gap-1">
+        <span class="font-label text-label-md text-light-on-surface">Venue</span>
+        <input id="f-venue" type="text" required placeholder="The Fillmore, San Francisco" class="rounded px-3 py-2 bg-light-surface-container-lowest border border-light-outline text-body-md">
+      </label>
+      <label class="flex flex-col gap-1">
+        <span class="font-label text-label-md text-light-on-surface">Date</span>
+        <input id="f-date" type="date" required class="rounded px-3 py-2 bg-light-surface-container-lowest border border-light-outline text-body-md">
+      </label>
+      <label class="flex flex-col gap-1">
+        <span class="font-label text-label-md text-light-on-surface">Time</span>
+        <input id="f-time" type="text" required placeholder="7:30 PM" class="rounded px-3 py-2 bg-light-surface-container-lowest border border-light-outline text-body-md">
+      </label>
+      <label class="flex flex-col gap-1">
+        <span class="font-label text-label-md text-light-on-surface">Ticket Price ($)</span>
+        <input id="f-price" type="number" min="0" step="0.01" required placeholder="65" class="rounded px-3 py-2 bg-light-surface-container-lowest border border-light-outline text-body-md tabular-nums">
+      </label>
+      <label class="flex flex-col gap-1">
+        <span class="font-label text-label-md text-light-on-surface">Seats Available</span>
+        <input id="f-seats" type="number" min="0" required placeholder="120" class="rounded px-3 py-2 bg-light-surface-container-lowest border border-light-outline text-body-md tabular-nums">
+      </label>
+      <p id="form-error" hidden role="alert" class="sm:col-span-2 font-body text-body-sm text-light-error">Event code must be unique across all events.</p>
+      <div class="sm:col-span-2 pt-3 border-t border-light-surface-container-high flex justify-end gap-3">
+        <button id="cancel-form-btn" type="button" class="px-5 py-2 rounded-full bg-light-surface-container-high text-light-on-surface font-label text-label-lg cursor-pointer">Cancel</button>
+        <button type="submit" class="px-6 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg cursor-pointer">Save Event</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Add Seats Modal -->
+  <dialog id="seats-modal" class="w-full max-w-sm rounded-lg bg-light-surface-container-lowest text-light-on-surface p-6 border border-light-outline-variant shadow-xl backdrop:bg-light-inverse-surface/50">
+    <header class="pb-3 border-b border-light-surface-container-high">
+      <h2 id="seats-modal-title" class="font-headline text-title-lg text-light-on-surface">Add Seats</h2>
+    </header>
+    <div class="py-4 flex flex-col gap-3">
+      <label class="flex flex-col gap-1">
+        <span class="font-label text-label-md text-light-on-surface">Additional seats to release</span>
+        <input id="add-seats-input" type="number" min="1" value="50" class="rounded px-3 py-2 bg-light-surface-container-lowest border border-light-outline font-mono text-body-md tabular-nums">
+      </label>
+    </div>
+    <footer class="pt-3 flex justify-end gap-3">
+      <button id="cancel-seats-btn" type="button" class="px-4 py-2 rounded-full bg-light-surface-container-high text-light-on-surface font-label text-label-md cursor-pointer">Cancel</button>
+      <button id="confirm-seats-btn" type="button" class="px-5 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-md cursor-pointer">Add Seats</button>
+    </footer>
+  </dialog>
+
+  <script>
+    const ADMIN_EVENTS = [
+      { id: '1', code: 'CON-2026-01', name: 'Midnight Jazz at The Fillmore', venue: 'The Fillmore, San Francisco', category: 'Concert', date: '2026-12-24', time: '8:00 PM', price: 65, seats: 42 },
+      { id: '2', code: 'CNF-2026-04', name: 'Design Systems Summit 2026', venue: 'Moscone West, San Francisco', category: 'Conference', date: '2027-01-14', time: '9:30 AM', price: 185, seats: 6 },
+      { id: '3', code: 'SPT-2026-07', name: 'Bay Area Open Tennis Finals', venue: 'Chase Center, San Francisco', category: 'Sports', date: '2027-01-22', time: '4:00 PM', price: 120, seats: 0 },
+      { id: '4', code: 'THR-2026-02', name: 'The Glass Menagerie', venue: 'Curran Theatre, San Francisco', category: 'Theatre', date: '2027-02-05', time: '7:30 PM', price: 78, seats: 28 }
+    ];
+
+    let editingId = null;
+    let seatsTargetId = null;
+
+    function renderAdminTable() {
+      document.getElementById('admin-events-body').innerHTML = ADMIN_EVENTS.map(ev => `
+        <tr class="hover:bg-light-surface-container-low transition-colors duration-state-change">
+          <td class="px-6 py-4 font-mono text-mono-md text-light-primary whitespace-nowrap">${ev.code}</td>
+          <td class="px-6 py-4">
+            <div class="font-title text-title-md text-light-on-surface">${ev.name}</div>
+            <div class="font-body text-body-sm text-light-on-surface-variant">${ev.venue}</div>
+          </td>
+          <td class="px-6 py-4 font-label text-label-md text-light-on-surface">${ev.category}</td>
+          <td class="px-6 py-4 font-body text-body-md text-light-on-surface tabular-nums whitespace-nowrap">${ev.date} · ${ev.time}</td>
+          <td class="px-6 py-4 font-mono text-body-md text-light-on-surface tabular-nums">$${ev.price.toFixed(2)}</td>
+          <td class="px-6 py-4 font-mono text-body-md tabular-nums ${ev.seats === 0 ? 'text-light-error' : 'text-light-on-surface'}">${ev.seats}</td>
+          <td class="px-6 py-4 text-right whitespace-nowrap">
+            <div class="inline-flex items-center gap-2">
+              <button type="button" data-seats-id="${ev.id}" class="add-seats-btn px-3 py-1.5 rounded-full bg-light-surface-container-high text-light-on-surface hover:bg-light-surface-container-highest font-label text-label-md cursor-pointer">+ Seats</button>
+              <button type="button" data-edit-id="${ev.id}" class="edit-btn px-3 py-1.5 rounded-full bg-light-surface-container-high text-light-on-surface hover:bg-light-surface-container-highest font-label text-label-md cursor-pointer">Edit</button>
+              <button type="button" data-del-id="${ev.id}" class="del-btn px-3 py-1.5 rounded-full bg-light-error-container text-light-on-error-container hover:bg-light-error hover:text-light-on-error font-label text-label-md cursor-pointer">Delete</button>
+            </div>
+          </td>
+        </tr>
+      `).join('');
+
+      document.querySelectorAll('.add-seats-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          seatsTargetId = btn.dataset.seatsId;
+          const ev = ADMIN_EVENTS.find(e => e.id === seatsTargetId);
+          document.getElementById('seats-modal-title').textContent = `Add Seats · ${ev.code}`;
+          document.getElementById('seats-modal').showModal();
+        });
+      });
+
+      document.querySelectorAll('.edit-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          editingId = btn.dataset.editId;
+          const ev = ADMIN_EVENTS.find(e => e.id === editingId);
+          document.getElementById('form-modal-title').textContent = 'Update Event';
+          document.getElementById('f-code').value = ev.code;
+          document.getElementById('f-category').value = ev.category;
+          document.getElementById('f-name').value = ev.name;
+          document.getElementById('f-venue').value = ev.venue;
+          document.getElementById('f-date').value = ev.date;
+          document.getElementById('f-time').value = ev.time;
+          document.getElementById('f-price').value = ev.price;
+          document.getElementById('f-seats').value = ev.seats;
+          document.getElementById('form-error').hidden = true;
+          document.getElementById('event-form-modal').showModal();
+        });
+      });
+
+      document.querySelectorAll('.del-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const idx = ADMIN_EVENTS.findIndex(e => e.id === btn.dataset.delId);
+          if (idx !== -1) { ADMIN_EVENTS.splice(idx, 1); renderAdminTable(); }
+        });
+      });
+    }
+
+    const formModal = document.getElementById('event-form-modal');
+    document.getElementById('create-event-btn').addEventListener('click', () => {
+      editingId = null;
+      document.getElementById('form-modal-title').textContent = 'Create Event';
+      document.getElementById('event-form').reset();
+      document.getElementById('form-error').hidden = true;
+      formModal.showModal();
+    });
+    document.getElementById('close-form-modal').addEventListener('click', () => formModal.close());
+    document.getElementById('cancel-form-btn').addEventListener('click', () => formModal.close());
+
+    document.getElementById('event-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const code = document.getElementById('f-code').value.trim().toUpperCase();
+      const duplicate = ADMIN_EVENTS.some(ev => ev.code === code && ev.id !== editingId);
+      if (duplicate) {
+        document.getElementById('form-error').hidden = false;
+        return;
+      }
+      const payload = {
+        id: editingId || String(Date.now()),
+        code,
+        category: document.getElementById('f-category').value,
+        name: document.getElementById('f-name').value.trim(),
+        venue: document.getElementById('f-venue').value.trim(),
+        date: document.getElementById('f-date').value,
+        time: document.getElementById('f-time').value.trim(),
+        price: Number(document.getElementById('f-price').value),
+        seats: parseInt(document.getElementById('f-seats').value, 10)
+      };
+      if (editingId) {
+        const idx = ADMIN_EVENTS.findIndex(ev => ev.id === editingId);
+        ADMIN_EVENTS[idx] = payload;
+      } else {
+        ADMIN_EVENTS.unshift(payload);
+      }
+      formModal.close();
+      renderAdminTable();
+    });
+
+    const seatsModal = document.getElementById('seats-modal');
+    document.getElementById('cancel-seats-btn').addEventListener('click', () => seatsModal.close());
+    document.getElementById('confirm-seats-btn').addEventListener('click', () => {
+      const addCount = parseInt(document.getElementById('add-seats-input').value, 10);
+      const ev = ADMIN_EVENTS.find(e => e.id === seatsTargetId);
+      if (ev && addCount > 0) ev.seats += addCount;
+      seatsModal.close();
+      renderAdminTable();
+    });
+
+    renderAdminTable();
+  </script>
+
+
+</body></html>

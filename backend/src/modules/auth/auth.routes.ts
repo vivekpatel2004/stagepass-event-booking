@@ -1,0 +1,16 @@
+import {Router} from 'express';
+import rateLimit from 'express-rate-limit';
+import {authController} from './auth.controller.js';
+import {registerSchema,loginSchema,forgotPasswordSchema,resetPasswordSchema} from './auth.schemas.js';
+import {validate} from '../../middleware/validate.middleware.js';
+import {requireTrustedOrigin} from '../../middleware/trusted-origin.middleware.js';
+import {authenticate} from '../../middleware/auth.middleware.js';
+export const authRoutes=Router();
+const authMutationLimit=rateLimit({windowMs:15*60*1000,limit:20,standardHeaders:true,legacyHeaders:false,message:{error:{code:'RATE_LIMITED',message:'Too many authentication attempts. Try again later.'}}});
+authRoutes.post('/register',requireTrustedOrigin,authMutationLimit,validate(registerSchema),authController.register);
+authRoutes.post('/login',requireTrustedOrigin,authMutationLimit,validate(loginSchema),authController.login);
+authRoutes.post('/forgot-password',requireTrustedOrigin,authMutationLimit,validate(forgotPasswordSchema),authController.forgotPassword);
+authRoutes.post('/reset-password',requireTrustedOrigin,authMutationLimit,validate(resetPasswordSchema),authController.resetPassword);
+authRoutes.post('/refresh',requireTrustedOrigin,authMutationLimit,authController.refresh);
+authRoutes.post('/logout',requireTrustedOrigin,authController.logout);
+authRoutes.get('/me',authenticate,authController.me);

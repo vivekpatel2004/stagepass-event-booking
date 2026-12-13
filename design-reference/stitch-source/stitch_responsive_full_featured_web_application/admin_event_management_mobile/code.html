@@ -1,0 +1,274 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Event Management (Mobile) — StagePass</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#E59F1A',
+        'success': '#146C43',
+        'warning': '#C28400',
+        'light-primary': '#005230',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#146C43',
+        'light-on-primary-container': '#98EAB7',
+        'light-secondary': '#805600',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FCB331',
+        'light-on-secondary-container': '#6C4800',
+        'light-tertiary': '#782E35',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#96454B',
+        'light-on-tertiary-container': '#FFCCCD',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F7FAF8',
+        'light-on-background': '#181C1B',
+        'light-surface': '#F7FAF8',
+        'light-surface-dim': '#D7DBD9',
+        'light-surface-bright': '#F7FAF8',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F1F4F2',
+        'light-surface-container': '#EBEFED',
+        'light-surface-container-high': '#E6E9E7',
+        'light-surface-container-highest': '#E0E3E1',
+        'light-on-surface': '#181C1B',
+        'light-surface-variant': '#DBE5DB',
+        'light-on-surface-variant': '#3F4941',
+        'light-outline': '#6F7A71',
+        'light-outline-variant': '#BFC9BF',
+        'light-inverse-surface': '#2D3130',
+        'light-inverse-on-surface': '#EEF1EF',
+        'light-inverse-primary': '#86D8A5',
+        'dark-primary': '#86D8A5',
+        'dark-on-primary': '#00391F',
+        'dark-primary-container': '#146C43',
+        'dark-on-primary-container': '#98EAB7',
+        'dark-secondary': '#FFBA46',
+        'dark-on-secondary': '#442C00',
+        'dark-secondary-container': '#D49000',
+        'dark-on-secondary-container': '#4A3000',
+        'dark-tertiary': '#FFB3B5',
+        'dark-on-tertiary': '#5B1820',
+        'dark-tertiary-container': '#96454B',
+        'dark-on-tertiary-container': '#FFCCCD',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#101413',
+        'dark-on-background': '#E0E3E1',
+        'dark-surface': '#101413',
+        'dark-surface-dim': '#101413',
+        'dark-surface-bright': '#363A39',
+        'dark-surface-container-lowest': '#0B0F0E',
+        'dark-surface-container-low': '#181C1B',
+        'dark-surface-container': '#1C201F',
+        'dark-surface-container-high': '#272B2A',
+        'dark-surface-container-highest': '#313635',
+        'dark-on-surface': '#E0E3E1',
+        'dark-surface-variant': '#3F4941',
+        'dark-on-surface-variant': '#BFC9BF',
+        'dark-outline': '#89938A',
+        'dark-outline-variant': '#3F4941',
+        'dark-inverse-surface': '#E0E3E1',
+        'dark-inverse-on-surface': '#2D3130',
+        'dark-inverse-primary': '#146C43',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Space Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '50px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0.25px', fontWeight: '700' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <header class="sticky top-0 z-30 bg-light-surface-container-lowest border-b border-light-outline-variant px-4 h-14 flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <a href="../admin-dashboard-mobile/AdminDashboardMobile.html" aria-label="Back to Admin Dashboard" class="w-8 h-8 rounded-full bg-light-surface-container-low inline-flex items-center justify-center">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+        </a>
+        <h1 class="font-headline text-title-lg text-light-on-surface">Manage Events</h1>
+      </div>
+      <button id="ma-create" type="button" class="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-md cursor-pointer">
+        <span class="material-symbols-outlined text-label-lg" aria-hidden="true">add</span>
+        <span>Create</span>
+      </button>
+    </header>
+
+    <main class="flex-1 px-4 py-5 flex flex-col gap-3 pb-20" id="ma-list">
+      <!-- Rendered by JS -->
+    </main>
+
+    <nav aria-label="Mobile navigation" class="sticky bottom-0 z-30 bg-light-surface-container-lowest border-t border-light-outline-variant px-4 py-2 flex items-center justify-around">
+      <a href="../upcoming-events-mobile/UpcomingEventsMobile.html" class="flex flex-col items-center gap-0.5 text-light-on-surface-variant">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">explore</span>
+        <span class="font-label text-label-sm">Events</span>
+      </a>
+      <a href="../my-bookings-mobile/MyBookingsMobile.html" class="flex flex-col items-center gap-0.5 text-light-on-surface-variant">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">confirmation_number</span>
+        <span class="font-label text-label-sm">Bookings</span>
+      </a>
+      <a href="../admin-dashboard-mobile/AdminDashboardMobile.html" aria-current="page" class="flex flex-col items-center gap-0.5 text-light-primary">
+        <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">dashboard</span>
+        <span class="font-label text-label-sm">Admin</span>
+      </a>
+      <a href="../auth-mobile/AuthMobile.html" class="flex flex-col items-center gap-0.5 text-light-on-surface-variant">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">person</span>
+        <span class="font-label text-label-sm">Account</span>
+      </a>
+    </nav>
+
+  </div>
+
+  <!-- Mobile Add Seats Sheet -->
+  <dialog id="ma-seats-modal" class="w-full max-w-sm rounded-lg bg-light-surface-container-lowest text-light-on-surface p-5 border border-light-outline-variant shadow-xl backdrop:bg-light-inverse-surface/50">
+    <h2 id="ma-seats-title" class="font-headline text-title-lg text-light-on-surface pb-3 border-b border-light-surface-container-high">Add Seats</h2>
+    <div class="py-4 flex flex-col gap-3">
+      <div class="flex justify-between font-body text-body-md">
+        <span class="text-light-on-surface-variant">Current available</span>
+        <span id="ma-curr-seats" class="font-mono tabular-nums">42</span>
+      </div>
+      <label class="flex flex-col gap-1">
+        <span class="font-label text-label-md text-light-on-surface">Seats to add</span>
+        <input id="ma-add-input" type="number" min="1" value="50" class="rounded px-3 py-2 bg-light-surface-container-lowest border border-light-outline font-mono text-body-md tabular-nums">
+      </label>
+    </div>
+    <div class="flex justify-end gap-2">
+      <button id="ma-seats-cancel" type="button" class="px-4 py-2 rounded-full bg-light-surface-container-high text-light-on-surface font-label text-label-md cursor-pointer">Cancel</button>
+      <button id="ma-seats-save" type="button" class="px-4 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-md cursor-pointer">Confirm</button>
+    </div>
+  </dialog>
+
+  <script>
+    const MA_EVENTS = [
+      { id: '1', code: 'CON-2026-01', name: 'Midnight Jazz at The Fillmore', venue: 'The Fillmore, SF', category: 'Concert', date: '2026-12-24', price: 65, seats: 42 },
+      { id: '2', code: 'CNF-2026-04', name: 'Design Systems Summit 2026', venue: 'Moscone West, SF', category: 'Conference', date: '2027-01-14', price: 185, seats: 6 },
+      { id: '3', code: 'SPT-2026-07', name: 'Bay Area Open Tennis Finals', venue: 'Chase Center, SF', category: 'Sports', date: '2027-01-22', price: 120, seats: 0 }
+    ];
+
+    let targetId = null;
+
+    function render() {
+      document.getElementById('ma-list').innerHTML = MA_EVENTS.map(ev => `
+        <article class="bg-light-surface-container-lowest rounded-lg p-4 border border-light-outline-variant flex flex-col gap-3">
+          <div class="flex items-center justify-between">
+            <span class="font-mono text-mono-sm text-light-primary">${ev.code}</span>
+            <span class="font-label text-label-sm text-light-on-surface-variant uppercase">${ev.category}</span>
+          </div>
+          <div>
+            <h2 class="font-headline text-title-md text-light-on-surface">${ev.name}</h2>
+            <p class="font-body text-body-sm text-light-on-surface-variant">${ev.date} · ${ev.venue}</p>
+          </div>
+          <div class="flex items-center justify-between font-mono text-body-md tabular-nums">
+            <span>$${ev.price.toFixed(2)}</span>
+            <span class="${ev.seats === 0 ? 'text-light-error' : 'text-light-on-surface'}">${ev.seats} seats</span>
+          </div>
+          <div class="pt-2 border-t border-light-surface-container-high flex items-center gap-2">
+            <button type="button" data-id="${ev.id}" class="ma-add-seats flex-1 py-1.5 rounded-full bg-light-surface-container-high text-light-on-surface font-label text-label-md cursor-pointer">+ Seats</button>
+            <button type="button" data-del="${ev.id}" class="ma-del px-4 py-1.5 rounded-full bg-light-error-container text-light-on-error-container font-label text-label-md cursor-pointer">Delete</button>
+          </div>
+        </article>
+      `).join('');
+
+      document.querySelectorAll('.ma-add-seats').forEach(btn => {
+        btn.addEventListener('click', () => {
+          targetId = btn.dataset.id;
+          const ev = MA_EVENTS.find(e => e.id === targetId);
+          document.getElementById('ma-seats-title').textContent = `Add Seats · ${ev.code}`;
+          document.getElementById('ma-curr-seats').textContent = ev.seats;
+          document.getElementById('ma-seats-modal').showModal();
+        });
+      });
+
+      document.querySelectorAll('.ma-del').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const i = MA_EVENTS.findIndex(e => e.id === btn.dataset.del);
+          if (i !== -1) { MA_EVENTS.splice(i, 1); render(); }
+        });
+      });
+    }
+
+    document.getElementById('ma-seats-cancel').addEventListener('click', () => document.getElementById('ma-seats-modal').close());
+    document.getElementById('ma-seats-save').addEventListener('click', () => {
+      const ev = MA_EVENTS.find(e => e.id === targetId);
+      const add = parseInt(document.getElementById('ma-add-input').value, 10);
+      if (ev && add > 0) ev.seats += add;
+      document.getElementById('ma-seats-modal').close();
+      render();
+    });
+
+    render();
+  </script>
+
+
+</body></html>

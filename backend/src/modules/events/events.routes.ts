@@ -1,0 +1,14 @@
+import {Router} from 'express';
+import {eventsController} from './events.controller.js';
+import {authenticate} from '../../middleware/auth.middleware.js';
+import {requireAdmin} from '../../middleware/authorize.middleware.js';
+import {validate} from '../../middleware/validate.middleware.js';
+import {addSeatsSchema,createEventSchema,idParamSchema,searchEventsSchema,updateEventSchema} from './events.schemas.js';
+export const eventsRoutes=Router();
+eventsRoutes.get('/search',validate(searchEventsSchema),eventsController.search);
+eventsRoutes.get('/',validate(searchEventsSchema),eventsController.search);
+eventsRoutes.get('/:id',validate(idParamSchema),eventsController.get);
+eventsRoutes.post('/',authenticate,requireAdmin,validate(createEventSchema),eventsController.create);
+eventsRoutes.put('/:id',authenticate,requireAdmin,validate(updateEventSchema),eventsController.update);
+eventsRoutes.delete('/:id',authenticate,requireAdmin,validate(idParamSchema),eventsController.remove);
+eventsRoutes.post('/:id/add-seats',authenticate,requireAdmin,validate(addSeatsSchema),eventsController.addSeats);

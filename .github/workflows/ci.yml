@@ -1,0 +1,58 @@
+name: StagePass CI
+on:
+  push:
+  pull_request:
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: stagepass
+          POSTGRES_PASSWORD: stagepass
+          POSTGRES_DB: stagepass_test
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U stagepass -d stagepass_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      NODE_ENV: test
+      DATABASE_URL: postgresql://stagepass:stagepass@localhost:5432/stagepass_test?schema=public
+      TEST_DATABASE_URL: postgresql://stagepass:stagepass@localhost:5432/stagepass_test?schema=public
+      JWT_ACCESS_SECRET: test-secret-that-is-at-least-32-characters-long
+      JWT_ACCESS_TTL: 15m
+      REFRESH_TOKEN_DAYS: 14
+      BCRYPT_ROUNDS: 10
+      CORS_ORIGIN: http://localhost:5173
+      COOKIE_SECURE: "false"
+      COOKIE_SAME_SITE: lax
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run db:generate
+      - run: npm run db:deploy
+      - run: npm run typecheck
+      - run: npm run test:coverage
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e
+      - name: Upload test reports, coverage and failure artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: stagepass-test-artifacts
+          path: |
+            backend/reports/
+            backend/coverage/
+            frontend/reports/
+            frontend/coverage/
+            frontend/playwright-report/
+            frontend/test-results/
+          if-no-files-found: warn

@@ -1,0 +1,1 @@
+.wrap{display:flex;align-items:center;justify-content:center;gap:10px;padding:32px;color:#68776d;font-size:13px}.spinner{width:18px;height:18px;border:2px solid #dce7de;border-top-color:#005230;border-radius:50%;animation:spin .7s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}

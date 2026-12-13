@@ -1,0 +1,9 @@
+export type Role='ADMIN'|'ATTENDEE';
+export type User={id:string;name:string;email:string;role:Role;createdAt?:string};
+export type EventCategory='Concert'|'Conference'|'Sports'|'Theatre'|'Other';
+export type Event={id:string;code:string;name:string;description:string;venue:string;category:EventCategory;imageUrl?:string|null;startsAt:string;ticketPrice:number;totalSeats:number;availableSeats:number};
+export type BookingStatus='CONFIRMED'|'CANCELLED';
+export type Booking={id:string;reference:string;userId:string;eventId:string;tickets:number;unitPrice:number;totalPrice:number;status:BookingStatus;bookedAt:string;cancelledAt?:string|null;event:Event};
+export type PageResult<T>={items:T[];page:number;limit:number;total:number;totalPages:number};
+export type EventFilters={q?:string;category?:EventCategory|'All';dateFrom?:string;dateTo?:string;minPrice?:number|string;maxPrice?:number|string;page?:number;limit?:number};
+export type ApiError={error:{code:string;message:string}};

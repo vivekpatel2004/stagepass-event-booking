@@ -1,0 +1,13 @@
+process.env.NODE_ENV='test';
+process.env.PORT='4000';
+const testDatabaseUrl=process.env.TEST_DATABASE_URL||'postgresql://stagepass:local_stagepass_change_me@localhost:5432/stagepass_test?schema=public';
+const testDatabaseName=new URL(testDatabaseUrl).pathname.slice(1);
+if(!/(^|[_-])test($|[_-])/i.test(testDatabaseName)) throw new Error('Tests require TEST_DATABASE_URL to use a dedicated database name containing "test"');
+process.env.DATABASE_URL=testDatabaseUrl;
+process.env.JWT_ACCESS_SECRET ||= 'test-secret-that-is-at-least-32-characters-long';
+process.env.JWT_ACCESS_TTL='15m';
+process.env.REFRESH_TOKEN_DAYS='14';
+process.env.BCRYPT_ROUNDS='10';
+process.env.CORS_ORIGIN='http://localhost:5173';
+process.env.COOKIE_SECURE='false';
+process.env.COOKIE_SAME_SITE='lax';

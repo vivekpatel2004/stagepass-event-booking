@@ -1,0 +1,295 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign In &amp; Register — StagePass</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#E59F1A',
+        'success': '#146C43',
+        'warning': '#C28400',
+        'light-primary': '#005230',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#146C43',
+        'light-on-primary-container': '#98EAB7',
+        'light-secondary': '#805600',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FCB331',
+        'light-on-secondary-container': '#6C4800',
+        'light-tertiary': '#782E35',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#96454B',
+        'light-on-tertiary-container': '#FFCCCD',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F7FAF8',
+        'light-on-background': '#181C1B',
+        'light-surface': '#F7FAF8',
+        'light-surface-dim': '#D7DBD9',
+        'light-surface-bright': '#F7FAF8',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F1F4F2',
+        'light-surface-container': '#EBEFED',
+        'light-surface-container-high': '#E6E9E7',
+        'light-surface-container-highest': '#E0E3E1',
+        'light-on-surface': '#181C1B',
+        'light-surface-variant': '#DBE5DB',
+        'light-on-surface-variant': '#3F4941',
+        'light-outline': '#6F7A71',
+        'light-outline-variant': '#BFC9BF',
+        'light-inverse-surface': '#2D3130',
+        'light-inverse-on-surface': '#EEF1EF',
+        'light-inverse-primary': '#86D8A5',
+        'dark-primary': '#86D8A5',
+        'dark-on-primary': '#00391F',
+        'dark-primary-container': '#146C43',
+        'dark-on-primary-container': '#98EAB7',
+        'dark-secondary': '#FFBA46',
+        'dark-on-secondary': '#442C00',
+        'dark-secondary-container': '#D49000',
+        'dark-on-secondary-container': '#4A3000',
+        'dark-tertiary': '#FFB3B5',
+        'dark-on-tertiary': '#5B1820',
+        'dark-tertiary-container': '#96454B',
+        'dark-on-tertiary-container': '#FFCCCD',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#101413',
+        'dark-on-background': '#E0E3E1',
+        'dark-surface': '#101413',
+        'dark-surface-dim': '#101413',
+        'dark-surface-bright': '#363A39',
+        'dark-surface-container-lowest': '#0B0F0E',
+        'dark-surface-container-low': '#181C1B',
+        'dark-surface-container': '#1C201F',
+        'dark-surface-container-high': '#272B2A',
+        'dark-surface-container-highest': '#313635',
+        'dark-on-surface': '#E0E3E1',
+        'dark-surface-variant': '#3F4941',
+        'dark-on-surface-variant': '#BFC9BF',
+        'dark-outline': '#89938A',
+        'dark-outline-variant': '#3F4941',
+        'dark-inverse-surface': '#E0E3E1',
+        'dark-inverse-on-surface': '#2D3130',
+        'dark-inverse-primary': '#146C43',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Space Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '50px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0.25px', fontWeight: '700' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <main class="min-h-[1024px] flex flex-col items-center justify-center px-4 py-12" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <div class="w-full max-w-md flex flex-col gap-6">
+      <!-- Brand Mark -->
+      <div class="flex flex-col items-center gap-2 text-center">
+        <a href="../upcoming-events/UpcomingEvents.html" class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-light-primary text-light-on-primary">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">confirmation_number</span>
+        </a>
+        <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile sm:text-headline-lg text-light-on-surface">StagePass</h1>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Sign in or create an account to book live events.</p>
+      </div>
+
+      <!-- Auth Card -->
+      <section class="bg-light-surface-container-lowest rounded-lg p-6 sm:p-8 border border-light-outline-variant flex flex-col gap-6">
+        <!-- Segmented Tabs -->
+        <div role="tablist" aria-label="Authentication mode" class="grid grid-cols-3 gap-1 p-1 rounded-full bg-light-surface-container-low">
+          <button id="tab-signin" type="button" role="tab" aria-selected="true" class="py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-md cursor-pointer transition-colors duration-state-change">Sign In</button>
+          <button id="tab-register" type="button" role="tab" aria-selected="false" class="py-2 rounded-full text-light-on-surface-variant hover:text-light-on-surface font-label text-label-md cursor-pointer transition-colors duration-state-change">Create Account</button>
+          <button id="tab-forgot" type="button" role="tab" aria-selected="false" class="py-2 rounded-full text-light-on-surface-variant hover:text-light-on-surface font-label text-label-md cursor-pointer transition-colors duration-state-change">Reset</button>
+        </div>
+
+        <!-- Inline Error / Success Feedback -->
+        <div id="auth-error" hidden role="alert" class="p-3 rounded bg-light-error-container text-light-on-error-container font-body text-body-sm">
+          Invalid email or password. Please verify your credentials.
+        </div>
+        <div id="auth-success" hidden role="status" class="p-3 rounded bg-light-primary-container text-light-on-primary-container font-body text-body-sm">
+          Password reset link sent to your email address.
+        </div>
+
+        <!-- Sign In Form -->
+        <form id="form-signin" class="flex flex-col gap-4">
+          <label class="flex flex-col gap-1.5">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Email address</span>
+            <input type="email" required placeholder="maya@stagepass.io" class="w-full rounded px-3.5 py-2.5 bg-light-surface-container-lowest border border-light-outline text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+          </label>
+
+          <label class="flex flex-col gap-1.5">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Password</span>
+            <div class="relative flex items-center">
+              <input id="signin-password" type="password" required placeholder="Enter your password" class="w-full rounded pl-3.5 pr-10 py-2.5 bg-light-surface-container-lowest border border-light-outline text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+              <button type="button" id="toggle-signin-pw" aria-label="Show password" class="absolute right-3 text-light-on-surface-variant hover:text-light-on-surface cursor-pointer">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">visibility</span>
+              </button>
+            </div>
+          </label>
+
+          <button type="submit" class="mt-2 w-full py-3 rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container font-label text-label-lg transition-colors duration-state-change cursor-pointer">Sign In to StagePass</button>
+        </form>
+
+        <!-- Register Form -->
+        <form id="form-register" hidden class="flex flex-col gap-4">
+          <label class="flex flex-col gap-1.5">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Full name</span>
+            <input type="text" required placeholder="Maya Lin" class="w-full rounded px-3.5 py-2.5 bg-light-surface-container-lowest border border-light-outline text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+          </label>
+
+          <label class="flex flex-col gap-1.5">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Email address</span>
+            <input type="email" required placeholder="maya@stagepass.io" class="w-full rounded px-3.5 py-2.5 bg-light-surface-container-lowest border border-light-outline text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+          </label>
+
+          <label class="flex flex-col gap-1.5">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Password</span>
+            <input type="password" required minlength="8" placeholder="At least 8 characters" class="w-full rounded px-3.5 py-2.5 bg-light-surface-container-lowest border border-light-outline text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+          </label>
+
+          <label class="flex flex-col gap-1.5">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Account role</span>
+            <select class="w-full rounded px-3.5 py-2.5 bg-light-surface-container-lowest border border-light-outline text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+              <option value="user">Attendee (Browse &amp; Book Tickets)</option>
+              <option value="admin">Event Admin (Manage Events &amp; Seats)</option>
+            </select>
+          </label>
+
+          <button type="submit" class="mt-2 w-full py-3 rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container font-label text-label-lg transition-colors duration-state-change cursor-pointer">Create Account</button>
+        </form>
+
+        <!-- Forgot Password Form -->
+        <form id="form-forgot" hidden class="flex flex-col gap-4">
+          <p class="font-body text-body-sm text-light-on-surface-variant">Enter the email associated with your StagePass account and we will send a password reset link.</p>
+          <label class="flex flex-col gap-1.5">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Email address</span>
+            <input type="email" required placeholder="maya@stagepass.io" class="w-full rounded px-3.5 py-2.5 bg-light-surface-container-lowest border border-light-outline text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+          </label>
+          <button type="submit" class="mt-2 w-full py-3 rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container font-label text-label-lg transition-colors duration-state-change cursor-pointer">Send Reset Link</button>
+        </form>
+      </section>
+
+      <div class="text-center">
+        <a href="../upcoming-events/UpcomingEvents.html" class="font-label text-label-md text-light-primary hover:underline">Back to Upcoming Events</a>
+      </div>
+    </div>
+
+  </main>
+
+  <script>
+    const tabSignIn = document.getElementById('tab-signin');
+    const tabRegister = document.getElementById('tab-register');
+    const tabForgot = document.getElementById('tab-forgot');
+    const formSignIn = document.getElementById('form-signin');
+    const formRegister = document.getElementById('form-register');
+    const formForgot = document.getElementById('form-forgot');
+
+    const authTabs = [
+      { btn: tabSignIn, form: formSignIn },
+      { btn: tabRegister, form: formRegister },
+      { btn: tabForgot, form: formForgot }
+    ];
+
+    authTabs.forEach(({ btn, form }) => {
+      btn.addEventListener('click', () => {
+        document.getElementById('auth-error').hidden = true;
+        document.getElementById('auth-success').hidden = true;
+        authTabs.forEach(t => {
+          const active = t.btn === btn;
+          t.btn.className = active
+            ? 'py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-md cursor-pointer transition-colors duration-state-change'
+            : 'py-2 rounded-full text-light-on-surface-variant hover:text-light-on-surface font-label text-label-md cursor-pointer transition-colors duration-state-change';
+          t.form.hidden = !active;
+        });
+      });
+    });
+
+    document.getElementById('toggle-signin-pw').addEventListener('click', () => {
+      const pw = document.getElementById('signin-password');
+      pw.type = pw.type === 'password' ? 'text' : 'password';
+    });
+
+    formForgot.addEventListener('submit', (e) => {
+      e.preventDefault();
+      document.getElementById('auth-success').hidden = false;
+    });
+
+    [formSignIn, formRegister].forEach(form => {
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        window.location.href = '../upcoming-events/UpcomingEvents.html';
+      });
+    });
+  </script>
+
+
+</body></html>

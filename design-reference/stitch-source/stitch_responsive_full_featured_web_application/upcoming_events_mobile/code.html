@@ -1,0 +1,388 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Upcoming Events (Mobile) — StagePass</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#E59F1A',
+        'success': '#146C43',
+        'warning': '#C28400',
+        'light-primary': '#005230',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#146C43',
+        'light-on-primary-container': '#98EAB7',
+        'light-secondary': '#805600',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FCB331',
+        'light-on-secondary-container': '#6C4800',
+        'light-tertiary': '#782E35',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#96454B',
+        'light-on-tertiary-container': '#FFCCCD',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F7FAF8',
+        'light-on-background': '#181C1B',
+        'light-surface': '#F7FAF8',
+        'light-surface-dim': '#D7DBD9',
+        'light-surface-bright': '#F7FAF8',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F1F4F2',
+        'light-surface-container': '#EBEFED',
+        'light-surface-container-high': '#E6E9E7',
+        'light-surface-container-highest': '#E0E3E1',
+        'light-on-surface': '#181C1B',
+        'light-surface-variant': '#DBE5DB',
+        'light-on-surface-variant': '#3F4941',
+        'light-outline': '#6F7A71',
+        'light-outline-variant': '#BFC9BF',
+        'light-inverse-surface': '#2D3130',
+        'light-inverse-on-surface': '#EEF1EF',
+        'light-inverse-primary': '#86D8A5',
+        'dark-primary': '#86D8A5',
+        'dark-on-primary': '#00391F',
+        'dark-primary-container': '#146C43',
+        'dark-on-primary-container': '#98EAB7',
+        'dark-secondary': '#FFBA46',
+        'dark-on-secondary': '#442C00',
+        'dark-secondary-container': '#D49000',
+        'dark-on-secondary-container': '#4A3000',
+        'dark-tertiary': '#FFB3B5',
+        'dark-on-tertiary': '#5B1820',
+        'dark-tertiary-container': '#96454B',
+        'dark-on-tertiary-container': '#FFCCCD',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#101413',
+        'dark-on-background': '#E0E3E1',
+        'dark-surface': '#101413',
+        'dark-surface-dim': '#101413',
+        'dark-surface-bright': '#363A39',
+        'dark-surface-container-lowest': '#0B0F0E',
+        'dark-surface-container-low': '#181C1B',
+        'dark-surface-container': '#1C201F',
+        'dark-surface-container-high': '#272B2A',
+        'dark-surface-container-highest': '#313635',
+        'dark-on-surface': '#E0E3E1',
+        'dark-surface-variant': '#3F4941',
+        'dark-on-surface-variant': '#BFC9BF',
+        'dark-outline': '#89938A',
+        'dark-outline-variant': '#3F4941',
+        'dark-inverse-surface': '#E0E3E1',
+        'dark-inverse-on-surface': '#2D3130',
+        'dark-inverse-primary': '#146C43',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Space Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '50px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0.25px', fontWeight: '700' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Mobile App Header -->
+    <header class="sticky top-0 z-30 bg-light-surface-container-lowest border-b border-light-outline-variant">
+      <div class="px-4 h-14 flex items-center justify-between gap-3">
+        <a href="../upcoming-events/UpcomingEvents.html" class="flex items-center gap-2 text-light-on-surface">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-light-primary text-light-on-primary">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">confirmation_number</span>
+          </span>
+          <span data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface">StagePass</span>
+        </a>
+
+        <div class="flex items-center gap-2">
+          <a href="../my-bookings/MyBookings.html" class="px-3 py-1.5 rounded-full bg-light-surface-container-low text-light-on-surface font-label text-label-md">My Bookings</a>
+          <button id="mobile-menu-btn" type="button" aria-label="Open navigation menu" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-container-low text-light-on-surface cursor-pointer">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Mobile Main Content -->
+    <main class="flex-1 px-4 py-5 flex flex-col gap-5">
+      <section class="flex flex-col gap-1">
+        <h1 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-light-on-surface text-balance">Upcoming live events</h1>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Tap any event to reserve seats instantly.</p>
+      </section>
+
+      <!-- Mobile Search + Filter Trigger -->
+      <section class="flex flex-col gap-3">
+        <div class="flex items-center gap-2">
+          <label class="relative flex-1 flex items-center">
+            <span aria-hidden="true" class="material-symbols-outlined absolute left-3 text-light-on-surface-variant text-title-md pointer-events-none">search</span>
+            <input id="m-search" type="search" placeholder="Search event or venue" class="w-full rounded-full pl-9 pr-3 py-2 bg-light-surface-container-lowest border border-light-outline text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+          </label>
+          <button id="m-filter-btn" type="button" aria-label="Filter by date and price" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-lowest border border-light-outline text-light-on-surface cursor-pointer">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">tune</span>
+          </button>
+        </div>
+
+        <!-- Horizontal scrollable category pills -->
+        <div class="flex items-center gap-2 overflow-x-auto pb-1">
+          <button type="button" data-cat="all" class="m-cat shrink-0 px-3.5 py-1.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-md cursor-pointer">All</button>
+          <button type="button" data-cat="Concert" class="m-cat shrink-0 px-3.5 py-1.5 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-md cursor-pointer">Concert</button>
+          <button type="button" data-cat="Conference" class="m-cat shrink-0 px-3.5 py-1.5 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-md cursor-pointer">Conference</button>
+          <button type="button" data-cat="Sports" class="m-cat shrink-0 px-3.5 py-1.5 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-md cursor-pointer">Sports</button>
+          <button type="button" data-cat="Theatre" class="m-cat shrink-0 px-3.5 py-1.5 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-md cursor-pointer">Theatre</button>
+        </div>
+      </section>
+
+      <!-- Single-Column Mobile Event Cards -->
+      <section id="m-events-list" class="flex flex-col gap-4">
+        <!-- Rendered by JS -->
+      </section>
+    </main>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav aria-label="Mobile navigation" class="sticky bottom-0 z-30 bg-light-surface-container-lowest border-t border-light-outline-variant px-4 py-2 flex items-center justify-around">
+      <a href="../upcoming-events-mobile/UpcomingEventsMobile.html" aria-current="page" class="flex flex-col items-center gap-0.5 text-light-primary">
+        <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">explore</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Events</span>
+      </a>
+      <a href="../my-bookings/MyBookings.html" class="flex flex-col items-center gap-0.5 text-light-on-surface-variant">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">confirmation_number</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Bookings</span>
+      </a>
+      <a href="../admin-events/AdminEvents.html" class="flex flex-col items-center gap-0.5 text-light-on-surface-variant">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">admin_panel_settings</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Admin</span>
+      </a>
+      <a href="../auth/Auth.html" class="flex flex-col items-center gap-0.5 text-light-on-surface-variant">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">person</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Account</span>
+      </a>
+    </nav>
+
+  </div>
+
+  <!-- Mobile Filter Sheet -->
+  <dialog id="m-filter-sheet" class="w-full max-w-sm rounded-lg bg-light-surface-container-lowest text-light-on-surface p-5 border border-light-outline-variant shadow-xl backdrop:bg-light-inverse-surface/50">
+    <header class="flex items-center justify-between pb-3 border-b border-light-surface-container-high">
+      <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface">Filter Events</h2>
+      <button id="m-close-filter" type="button" aria-label="Close filters" class="w-8 h-8 rounded-full bg-light-surface-container-low inline-flex items-center justify-center cursor-pointer">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+      </button>
+    </header>
+    <div class="py-4 flex flex-col gap-4">
+      <label class="flex flex-col gap-1">
+        <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">From date</span>
+        <input id="m-date-from" type="date" class="w-full rounded px-3 py-2 bg-light-surface-container-lowest border border-light-outline text-body-md">
+      </label>
+      <label class="flex flex-col gap-1">
+        <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Max price ($)</span>
+        <input id="m-price-max" type="number" min="0" placeholder="250" class="w-full rounded px-3 py-2 bg-light-surface-container-lowest border border-light-outline text-body-md tabular-nums">
+      </label>
+    </div>
+    <footer class="pt-3 border-t border-light-surface-container-high flex items-center justify-end gap-2">
+      <button id="m-reset-filter" type="button" class="px-4 py-2 rounded-full bg-light-surface-container-high text-light-on-surface font-label text-label-md cursor-pointer">Reset</button>
+      <button id="m-apply-filter" type="button" class="px-5 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-md cursor-pointer">Apply Filters</button>
+    </footer>
+  </dialog>
+
+  <!-- Mobile Booking Sheet -->
+  <dialog id="m-booking-modal" class="w-full max-w-sm rounded-lg bg-light-surface-container-lowest text-light-on-surface p-5 border border-light-outline-variant shadow-xl backdrop:bg-light-inverse-surface/50">
+    <header class="flex items-start justify-between gap-3 pb-3 border-b border-light-surface-container-high">
+      <div>
+        <span id="mb-code" class="font-mono text-mono-sm text-light-primary">CON-2026-01</span>
+        <h2 id="mb-title" class="font-headline text-title-lg text-light-on-surface">Book Tickets</h2>
+      </div>
+      <button id="mb-close" type="button" aria-label="Close" class="w-8 h-8 rounded-full bg-light-surface-container-low inline-flex items-center justify-center cursor-pointer">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+      </button>
+    </header>
+    <div class="py-4 flex flex-col gap-4">
+      <div class="flex items-center justify-between">
+        <span class="font-label text-label-lg text-light-on-surface">Tickets</span>
+        <div class="flex items-center gap-3">
+          <button id="mb-minus" type="button" class="w-9 h-9 rounded-full bg-light-surface-container-high inline-flex items-center justify-center cursor-pointer"><span class="material-symbols-outlined text-title-md" aria-hidden="true">remove</span></button>
+          <span id="mb-qty" class="font-mono text-title-md tabular-nums">1</span>
+          <button id="mb-plus" type="button" class="w-9 h-9 rounded-full bg-light-surface-container-high inline-flex items-center justify-center cursor-pointer"><span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span></button>
+        </div>
+      </div>
+      <div class="flex items-center justify-between pt-3 border-t border-light-surface-container-high">
+        <span class="font-title text-title-md text-light-on-surface">Total</span>
+        <span id="mb-total" class="font-mono text-headline-md text-light-primary tabular-nums">$65.00</span>
+      </div>
+    </div>
+    <footer class="pt-3 flex justify-end gap-2">
+      <button id="mb-confirm" type="button" class="w-full py-2.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg cursor-pointer">Confirm Booking</button>
+    </footer>
+  </dialog>
+
+  <script data-stitch-original-script="488c85ea749511db===../../images/event_concert.jpg|||4dddd7e2f8932bd8===../../images/event_conference.jpg|||b01b5d15e393dc5b===../../images/event_sports.jpg|||b0c9a5fa568170ae===../../images/event_theatre.jpg">
+    const M_EVENTS = [
+      { id: '1', code: 'CON-2026-01', name: 'Midnight Jazz at The Fillmore', venue: 'The Fillmore, SF', category: 'Concert', date: '2026-12-24', time: '8:00 PM', price: 65, seats: 42, image: 'https://lh3.googleusercontent.com/aida/ALJJyrB0zLzf1x74Y4nemeuduAyx3smHyfdc-fmQYRLtOUVG5tO3qyKUVfYjlfN4Dl_Q7R-Obnh_0QhHuSUZ1jTTRRFHehDgQSFQaNMBIZL5OzW9AuyTkarhnlK5bhOq7vBTpWyg_6Zh0-HeJsLPtFcbAfrA1pLxv86_t17BDAUoq3YavKJn88ybaka0W-BBkyaKfuq1AY-vcdmlGOHiPAAGybmfe7ZJXespJWZQhHKwroisquKYV8mGq5wc', past: false },
+      { id: '2', code: 'CNF-2026-04', name: 'Design Systems Summit 2026', venue: 'Moscone West, SF', category: 'Conference', date: '2027-01-14', time: '9:30 AM', price: 185, seats: 6, image: 'https://lh3.googleusercontent.com/aida/ALJJyrCDGvPv7zMnLEn4CUPbU3qqYATb0gcFGkEfXl39czAJku0O8RRl_WNc9e3cN4mpbLAbetkkJLbkxttlDv1OM6BTBpolH7c9QyiRjbWKrDY5Ueec-rpCvenEsDumB7v9RgVuApINZbqxYTYkbnErC2iqykvtkScVN0LiqtoelhvHdx_lKk-pVF-1x2QTt6KZ0mwHYAUtUFs8Sal9ovm-N9A6f8Rb1qpDomC3nbvPNE_dIoTWD5MPC5ySgN8', past: false },
+      { id: '3', code: 'SPT-2026-07', name: 'Bay Area Open Tennis Finals', venue: 'Chase Center, SF', category: 'Sports', date: '2027-01-22', time: '4:00 PM', price: 120, seats: 0, image: 'https://lh3.googleusercontent.com/aida/ALJJyrAn9q8vtckykr_R2I6I5VjAyir4PcaihSxBGtDRl2EprYd8AW6gx426YP51mXBLrYS8MCDDGd7MUcW6zXTHiHwdJfUYLInMKF1o26R-_fiawa-XLYmVUi1hmteEPxQXCtBWwbfLzUSAD4MOv_4VegZYJ4oFqbAZV8R9vhTOJK1NGd9g9dzUF8mIbjsSLoPL-5ieBuf_lAv9aUzNqsx-oqjf65cG_KGs34U9IBKw1LC1p_07Sr6gmg', past: false },
+      { id: '4', code: 'THR-2026-02', name: 'The Glass Menagerie', venue: 'Curran Theatre, SF', category: 'Theatre', date: '2027-02-05', time: '7:30 PM', price: 78, seats: 28, image: 'https://lh3.googleusercontent.com/aida/ALJJyrA_MOc6ryI2yeNLrbs6i9VF4nIopsdCJSgRzJQG-PqynYLTnKwGRua3QIIgXnFl4igjYMUTOay_YUK23xUMnCgSJiDv8B56MpKDsyJXyep-3g_kTKWfph9TZkX35fYyeek5OBG5GvFF5Z-azNMjmHncaXPsYdi_wC_lUT4_dB185XJt3RzGPqDsDbbf45FleHpqVmC98fvqPztm199ZFD2XUiuPAvNosaN9VUI8Nrml86ivrm4AJioJ', past: false }
+    ];
+
+    let mCat = 'all';
+    let mSelected = null;
+    let mQty = 1;
+
+    function renderMobile() {
+      const q = document.getElementById('m-search').value.trim().toLowerCase();
+      const dFrom = document.getElementById('m-date-from').value;
+      const pMax = document.getElementById('m-price-max').value ? Number(document.getElementById('m-price-max').value) : null;
+
+      const list = M_EVENTS.filter(ev => {
+        if (mCat !== 'all' && ev.category !== mCat) return false;
+        if (q && !(`${ev.name} ${ev.venue} ${ev.code}`.toLowerCase().includes(q))) return false;
+        if (dFrom && ev.date < dFrom) return false;
+        if (pMax !== null && ev.price > pMax) return false;
+        return true;
+      });
+
+      document.getElementById('m-events-list').innerHTML = list.map(ev => {
+        const disabled = ev.seats === 0 || ev.past;
+        const btnText = ev.past ? 'Started' : (ev.seats === 0 ? 'Sold Out' : 'Book');
+        return `
+          <article class="bg-light-surface-container-lowest rounded-lg overflow-hidden border border-light-outline-variant flex flex-col">
+            <img src="${ev.image}" alt="${ev.name}" class="w-full h-36 object-cover">
+            <div class="p-4 flex flex-col gap-2">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-md text-light-primary uppercase">${ev.category}</span>
+                <span class="font-mono text-mono-sm text-light-on-surface-variant">${ev.code}</span>
+              </div>
+              <h2 class="font-headline text-title-lg text-light-on-surface">${ev.name}</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant">${ev.date} · ${ev.time} · ${ev.venue}</p>
+              <div class="pt-2 flex items-center justify-between border-t border-light-surface-container-high">
+                <div class="flex flex-col">
+                  <span class="font-mono text-title-md text-light-on-surface tabular-nums">$${ev.price.toFixed(2)}</span>
+                  <span class="font-body text-body-sm text-light-on-surface-variant tabular-nums">${ev.seats} seats left</span>
+                </div>
+                <button type="button" data-id="${ev.id}" ${disabled ? 'disabled' : ''} class="${disabled ? 'px-5 py-2 rounded-full bg-light-surface-container-highest text-light-on-surface-variant opacity-60 font-label text-label-md' : 'm-book px-5 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-md cursor-pointer'}">${btnText}</button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      document.querySelectorAll('.m-book').forEach(btn => {
+        btn.addEventListener('click', () => {
+          mSelected = M_EVENTS.find(e => e.id === btn.dataset.id);
+          mQty = 1;
+          document.getElementById('mb-code').textContent = mSelected.code;
+          document.getElementById('mb-title').textContent = mSelected.name;
+          document.getElementById('mb-qty').textContent = mQty;
+          document.getElementById('mb-total').textContent = `$${(mQty * mSelected.price).toFixed(2)}`;
+          document.getElementById('m-booking-modal').showModal();
+        });
+      });
+    }
+
+    document.querySelectorAll('.m-cat').forEach(btn => {
+      btn.addEventListener('click', () => {
+        mCat = btn.dataset.cat;
+        document.querySelectorAll('.m-cat').forEach(b => {
+          b.className = b.dataset.cat === mCat
+            ? 'm-cat shrink-0 px-3.5 py-1.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-md cursor-pointer'
+            : 'm-cat shrink-0 px-3.5 py-1.5 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-md cursor-pointer';
+        });
+        renderMobile();
+      });
+    });
+
+    document.getElementById('m-search').addEventListener('input', renderMobile);
+    const fSheet = document.getElementById('m-filter-sheet');
+    document.getElementById('m-filter-btn').addEventListener('click', () => fSheet.showModal());
+    document.getElementById('m-close-filter').addEventListener('click', () => fSheet.close());
+    document.getElementById('m-apply-filter').addEventListener('click', () => { fSheet.close(); renderMobile(); });
+    document.getElementById('m-reset-filter').addEventListener('click', () => {
+      document.getElementById('m-date-from').value = '';
+      document.getElementById('m-price-max').value = '';
+      fSheet.close();
+      renderMobile();
+    });
+
+    const bModal = document.getElementById('m-booking-modal');
+    document.getElementById('mb-close').addEventListener('click', () => bModal.close());
+    document.getElementById('mb-minus').addEventListener('click', () => {
+      if (mQty > 1) { mQty--; document.getElementById('mb-qty').textContent = mQty; document.getElementById('mb-total').textContent = `$${(mQty * mSelected.price).toFixed(2)}`; }
+    });
+    document.getElementById('mb-plus').addEventListener('click', () => {
+      if (mSelected && mQty < mSelected.seats) { mQty++; document.getElementById('mb-qty').textContent = mQty; document.getElementById('mb-total').textContent = `$${(mQty * mSelected.price).toFixed(2)}`; }
+    });
+    document.getElementById('mb-confirm').addEventListener('click', () => {
+      if (mSelected) { mSelected.seats -= mQty; bModal.close(); renderMobile(); }
+    });
+
+    renderMobile();
+  </script>
+
+
+</body></html>
